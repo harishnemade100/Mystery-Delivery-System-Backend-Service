@@ -1,4 +1,8 @@
+import logging
 from delivery.utils import euclidean_distance
+
+# add logging
+logger = logging.getLogger(__name__)
 
 
 class DeliverySystem:
