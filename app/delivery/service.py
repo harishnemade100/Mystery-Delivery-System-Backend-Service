@@ -1,4 +1,4 @@
-from app.delivery.utils import euclidean_distance
+from delivery.utils import euclidean_distance
 
 
 class DeliverySystem:
