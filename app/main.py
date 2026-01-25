@@ -1,6 +1,6 @@
 import logging
 from fastapi import FastAPI, HTTPException, UploadFile, File
-from streamlit import json
+import json as jsonlib
 from app.delivery.service import DeliverySystem
 from app.delivery.models import DeliveryRequest, DeliveryResponse
 
@@ -26,15 +26,15 @@ def simulate_delivery(request: DeliveryRequest):
 async def simulate_from_file(file: UploadFile = File(...)):
     try:
         contents = await file.read()
-        data = json.loads(contents)
+        data = jsonlib.loads(contents)
 
         system = DeliverySystem(data)
         system.deliver_packages()
         return system.generate_report()
 
-    except json.JSONDecodeError:
+    except jsonlib.JSONDecodeError:
         raise HTTPException(status_code=400, detail="Invalid JSON file")
 
     except Exception as e:
-        logging.error(str(e))
-        raise HTTPException(status_code=400, detail=str(e))
+        logging.exception("Simulation failed")
+        raise HTTPException(status_code=500, detail=str(e))
