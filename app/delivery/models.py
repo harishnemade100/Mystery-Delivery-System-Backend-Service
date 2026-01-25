@@ -1,32 +1,30 @@
 from pydantic import BaseModel
-
-class Location(BaseModel):
-    __root__: list[float]
+from typing import List, Dict, Any
 
 
 class Warehouse(BaseModel):
     id: str
-    location: list[float]
+    location: List[float]
 
 
 class Agent(BaseModel):
     id: str
-    location: list[float]
+    location: List[float]
 
 
 class Package(BaseModel):
     id: str
     warehouse_id: str
-    destination: list[float]
+    destination: List[float]
 
 
 class DeliveryRequest(BaseModel):
-    warehouses: list[Warehouse]
-    agents: list[Agent]
-    packages: list[Package]
+    warehouses: List[Warehouse]
+    agents: List[Agent]
+    packages: List[Package]
 
 
 class DeliveryResponse(BaseModel):
-    delivered_packages: list[dict[str, any]]
-    agent_distances: dict[str, float]
+    delivered_packages: List[Dict[str, Any]]
+    agent_distances: Dict[str, float]
     most_efficient_agent: str

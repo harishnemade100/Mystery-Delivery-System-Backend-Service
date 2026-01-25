@@ -1,22 +1,51 @@
+import os
 import json
-import sys
 from app.delivery.service import DeliverySystem
+from app.config import TEST_CASES_DIR
 
 
-def run_test_case(file_path):
-    with open(file_path, "r") as f:
-        data = json.load(f)
+def run_all_tests():
+    files = sorted(
+        f for f in os.listdir(TEST_CASES_DIR)
+        if f.endswith(".json")
+    )
 
-    system = DeliverySystem(data)
-    system.deliver_packages()
-    result = system.generate_report()
+    if not files:
+        print("❌ No test case files found in 'tests/' directory.")
+        return
 
-    print(json.dumps(result, indent=4))
+    passed = 0
+    failed = 0
+
+    print("\n🚀 Running All Test Cases")
+    print("-" * 40)
+
+    for file in files:
+        path = os.path.join(TEST_CASES_DIR, file)
+        print(f"\n▶️ Running {file}")
+
+        try:
+            with open(path, "r") as f:
+                data = json.load(f)
+
+            system = DeliverySystem(data)
+            system.deliver_packages()
+            result = system.generate_report()
+
+            print("✅ SUCCESS")
+            print(json.dumps(result, indent=2))
+
+            passed += 1
+
+        except Exception as e:
+            print(f"❌ FAILED: {e}")
+            failed += 1
+
+    print("\n" + "-" * 40)
+    print(f"✅ Passed: {passed}")
+    print(f"❌ Failed: {failed}")
+    print(f"📦 Total: {passed + failed}")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        print("Usage: python run_test_case.py <test_case.json>")
-        sys.exit(1)
-
-    run_test_case(sys.argv[1])
+    run_all_tests()
