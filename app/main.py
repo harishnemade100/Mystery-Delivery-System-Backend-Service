@@ -3,6 +3,7 @@ from fastapi import FastAPI, HTTPException, UploadFile, File
 import json as jsonlib
 from app.delivery.service import DeliverySystem
 from app.delivery.models import DeliveryRequest, DeliveryResponse
+from app.utils.service import run_simulation
 
 app = FastAPI(
     title="Mystery Delivery System",
@@ -10,6 +11,8 @@ app = FastAPI(
     version="1.0.0"
 )
 
+def run():
+    return run_simulation()
 
 @app.post("/deliveries/simulate", response_model=DeliveryResponse)
 def simulate_delivery(request: DeliveryRequest):
